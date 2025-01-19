@@ -1,13 +1,15 @@
 
 import sys
 import subprocess
-from PySide6.QtWidgets import QApplication, QWidget, QVBoxLayout, QPushButton, QLabel
+from PySide6.QtWidgets import QApplication, QWidget, QVBoxLayout, QHBoxLayout, QPushButton, QLabel
 from PySide6.QtGui import QFont
 from PySide6.QtCore import Qt
 
 
 def main():
     app = QApplication(sys.argv)
+    app.setApplicationName("Windows 11 Context Menu Remover/Toggler")
+    app.setApplicationVersion("1.1")
 
     window = QWidget()
     layout = QVBoxLayout(window)
@@ -25,18 +27,20 @@ def main():
 
     def create_button(text, command):
         button = QPushButton(text)
+        button.setMinimumWidth(200)
+        button.setMinimumHeight(100)
         button.clicked.connect(lambda: execute_command(command))
-        layout.addWidget(button)
         return button
 
-    create_button("Revert to Windows 10 Contextual Menu", [
+    button_layout = QHBoxLayout()
+    button_layout.addWidget(create_button("Revert to Windows 10 Contextual Menu", [
         "reg", "add", r"HKCU\Software\Classes\CLSID\{86ca1aa0-34aa-4e8b-a509-50c905bae2a2}\InprocServer32",
         "/ve", "/d", "", "/f"
-    ])
-
-    create_button("Toggle Windows 11 Contextual Menu", [
+    ]))
+    button_layout.addWidget(create_button("Toggle Windows 11 Contextual Menu", [
         "reg.exe", "delete", r"HKCU\Software\Classes\CLSID\{86ca1aa0-34aa-4e8b-a509-50c905bae2a2}", "/f"
-    ])
+    ]))
+    layout.addLayout(button_layout)
 
     window.setLayout(layout)
     window.show()
