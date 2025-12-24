@@ -1,7 +1,7 @@
 
 import sys
 import subprocess
-from PySide6.QtWidgets import QApplication, QWidget, QVBoxLayout, QHBoxLayout, QPushButton, QLabel, QStatusBar, QToolBar, QMessageBox
+from PySide6.QtWidgets import QApplication, QWidget, QVBoxLayout, QHBoxLayout, QPushButton, QLabel, QToolBar, QMessageBox
 from PySide6.QtGui import QFont
 from PySide6.QtCore import Qt
 
