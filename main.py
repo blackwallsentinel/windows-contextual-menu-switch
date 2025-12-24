@@ -42,14 +42,13 @@ def main():
     button_layout.addWidget(create_button("Toggle Windows 11 Contextual Menu", [
         "reg.exe", "delete", r"HKCU\Software\Classes\CLSID\{86ca1aa0-34aa-4e8b-a509-50c905bae2a2}", "/f"]
     ))
+    #reg.exe delete HKCU\Software\Classes\CLSID\{86ca1aa0-34aa-4e8b-a509-50c905bae2a2} /f
     button_layout.addWidget(create_button("Revert to Windows 10 Contextual Menu", [
         "reg", "add", r"HKCU\Software\Classes\CLSID\{86ca1aa0-34aa-4e8b-a509-50c905bae2a2}\InprocServer32",
         "/ve", "/d", "", "/f"]
     ))
-    layout.addLayout(button_layout)
-
-    
-
+    #reg add HKCU\Software\Classes\CLSID\{86ca1aa0-34aa-4e8b-a509-50c905bae2a2}\InprocServer32 /ve /d /f
+    layout.addLayout(button_layout)    
     window.setLayout(layout)
     window.show()
     
